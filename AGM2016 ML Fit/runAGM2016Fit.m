@@ -67,8 +67,8 @@ wm = weightedMean(reshape(mu,rs),w,1); %weighted mean
 %disp(wm); disp(wsu); disp(wsl)
 
 %PLOT
-xh=linspace(0,10,90);  hav=[1 3 5 2 4 6]; %WHOLE WORLD
-fig(3,2); for i=1:6;  sca(hav(i)); h=histogram(exp(ao(:,:,i,:)),xh,'FaceColor',fcndefaultcolors(1));  h.DisplayName=sprintf('%.2g^{ +%.2g}_{ -%.2g}',wm(i),wsu(i),wsl(i)); xlabel(layerNames{i+2}); legend show; end; fcntight('xjoint'); fcnfontsize(16)
+xh=linspace(0,10,90);  hav=[1 3 5 2 4 6]; %WHOLE WORLD % codespell:ignore hav
+fig(3,2); for i=1:6;  sca(hav(i)); h=histogram(exp(ao(:,:,i,:)),xh,'FaceColor',fcndefaultcolors(1));  h.DisplayName=sprintf('%.2g^{ +%.2g}_{ -%.2g}',wm(i),wsu(i),wsl(i)); xlabel(layerNames{i+2}); legend show; end; fcntight('xjoint'); fcnfontsize(16) % codespell:ignore hav
 
 if nmc==1
     a=zeros(360,180,9); a(:,:,3:8)=mu;  h=plotcrust1p0(layerNames,latm,lngm,a,'abundance calculation','');  for i=3:8; h(i).Position=h(i).Position+[0 .24 0 0]; end
@@ -78,6 +78,6 @@ else
     a=zeros(360,180,9); a(:,:,3:8)=su;  h=plotcrust1p0(layerNames,latm,lngm,a,'abundance MC +1\sigma','');  for i=3:8; h(i).Position=h(i).Position+[0 .24 0 0]; end; fcntight('jointcsigma');
 
     %SINGLE TILE
-    fig(3,2); for i=1:6;  sca(hav(i)); [~,~,h]=fcnhist(exp(ao(180,80,i,:)),xh,fcndefaultcolors(3));  h.DisplayName=sprintf('%.2g^{ +%.2g}_{ -%.2g}',wm(i),wsu(i),wsl(i));  xlabel(layerNames{i+2}); end; fcntight('xjoint'); fcnfontsize(16)
+    fig(3,2); for i=1:6;  sca(hav(i)); [~,~,h]=fcnhist(exp(ao(180,80,i,:)),xh,fcndefaultcolors(3));  h.DisplayName=sprintf('%.2g^{ +%.2g}_{ -%.2g}',wm(i),wsu(i),wsl(i));  xlabel(layerNames{i+2}); end; fcntight('xjoint'); fcnfontsize(16) % codespell:ignore hav
 end
 ''
