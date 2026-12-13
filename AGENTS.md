@@ -38,4 +38,4 @@ fcnrunAGM(input, table, flags) % structures built by the nudar workflow
 
 ## Pitfalls
 
-- `fcnrunAGM.m` calls `nudar` functions (`fcnintegratecrust`, `fcngetnonneutrinos`, `fcnmeanspectra`, `fcnGetAltitude`) and `fcnPREM`, which exists with different code in both `nudar` and `functions-matlab`; MATLAB resolves by path order (`addpath` prepends, so the folder added last wins).
+- `fcnrunAGM.m` calls `nudar`'s `fcnGetAltitude` and `fcnPREM`, which exists with different code in both `nudar` and `functions-matlab`; MATLAB resolves by path order (`addpath` prepends, so the folder added last wins). The local `fcn1location` helper also uses `nudar`'s `fcnintegratecrust`, `fcngetnonneutrinos`, and `fcnmeanspectra`, but its call sites are commented out.
